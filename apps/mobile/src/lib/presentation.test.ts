@@ -9,7 +9,16 @@ describe('timeline labels', () => {
     expect(postTime('2026-11-04T09:00:00Z', now)).toBe('3h');
     expect(postTime('2026-11-02T12:00:00Z', now)).toBe('2d');
     expect(postTime('invalid', now)).toBeNull();
-    expect(postTime('2026-11-05T12:00:00Z', now)).not.toContain('-');
+  });
+  it('switches units at each boundary and formats calendar dates in the device locale', () => {
+    const at = (offset: number) => new Date(now + offset).toISOString();
+    expect(postTime(at(-60_000), now)).toBe('1m');
+    expect(postTime(at(-3_600_000), now)).toBe('1h');
+    expect(postTime(at(-86_400_000), now)).toBe('1d');
+    for (const offset of [-604_800_000, 86_400_000]) {
+      const expected = new Date(now + offset).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      expect(postTime(at(offset), now)).toBe(expected);
+    }
   });
   it('keeps invalid counts off the timeline and abbreviates large counts', () => {
     expect(socialCount(NaN)).toBe('');
