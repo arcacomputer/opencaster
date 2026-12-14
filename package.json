@@ -21,7 +21,8 @@
     "analytics:report": "yarn workspace @opencaster/analytics report",
     "signer:build": "yarn workspace @opencaster/signer build",
     "signer:dev": "yarn workspace @opencaster/signer dev",
-    "signer:package": "yarn workspace @opencaster/signer package"
+    "signer:package": "yarn workspace @opencaster/signer package",
+    "postinstall": "node scripts/check-patches.mjs && patch-package --error-on-fail"
   },
   "packageManager": "yarn@1.22.22",
   "workspaces": [
@@ -33,6 +34,8 @@
     "@types/node": "^22.0.0",
     "@vitejs/plugin-react": "^5.0.0",
     "happy-dom": "21.0.4",
+    "patch-package": "8.0.1",
+    "postinstall-postinstall": "2.1.0",
     "typescript": "^5.9.3",
     "vite": "^7.1.0",
     "vitest": "^4.1.12",
